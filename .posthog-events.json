@@ -1,0 +1,5 @@
+[
+  {"event_name": "explore_events_clicked", "event_description": "User clicked the Explore Events button on the home page hero.", "file": "components/ExploreBtn.tsx"},
+  {"event_name": "event_card_clicked", "event_description": "User clicked a featured event card to open its detail page.", "file": "components/EventCard.tsx"},
+  {"event_name": "create_event_clicked", "event_description": "User clicked the Create Event link in the navigation bar.", "file": "components/NavBar.tsx"}
+]
