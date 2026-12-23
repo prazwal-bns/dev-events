@@ -1,3 +1,5 @@
+import ExploreBtn from "@/components/ExploreBtn";
+
 const page = () => {
   return (
     <section>
@@ -5,6 +7,8 @@ const page = () => {
       <p className="text-center">
         Hackathons, Conferences, Meetups, and more...
       </p>
+      
+      <ExploreBtn/>
     </section>
   );
 }
