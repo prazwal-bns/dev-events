@@ -10,6 +10,8 @@
 !.yarn/releases
 !.yarn/versions
 .posthog
+.posthog-wizard-cache
+.claude
 
 # testing
 /coverage
