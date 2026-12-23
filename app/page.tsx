@@ -1,7 +1,12 @@
 const page = () => {
   return (
-    <h1>Welcome to next js 16</h1>
-  )
+    <section>
+      <h1 className="text-center">The Hub for every event you can't Miss</h1>
+      <p className="text-center">
+        Hackathons, Conferences, Meetups, and more...
+      </p>
+    </section>
+  );
 }
 
 export default page
