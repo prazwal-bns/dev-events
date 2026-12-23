@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { withPostHogConfig } from "@posthog/nextjs-config";
 
 const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim().replace(/\/+$/, "");
 
@@ -31,4 +32,11 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Uploads source maps to PostHog Error Tracking on production builds. The host and
+// login come from posthog.json and hog; builds without POSTHOG_PROJECT_ID skip it.
+export default withPostHogConfig(nextConfig, {
+  projectId: process.env.POSTHOG_PROJECT_ID,
+  sourcemaps: {
+    enabled: Boolean(process.env.POSTHOG_PROJECT_ID),
+  },
+});
