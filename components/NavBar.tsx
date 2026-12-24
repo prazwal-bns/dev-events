@@ -19,14 +19,13 @@ const NavBar = () => {
             <Link href="/" onClick={() => posthog.capture("create_event_clicked")}>Create Event</Link>
           </ul>
       </nav>
-      
-          <button
+      {/* <button
             onClick={() => {
               throw new Error("Test error for PostHog instrumentation");
             }}
           >
             Test error
-          </button>
+          </button> */}
     </header>
   );
 }
