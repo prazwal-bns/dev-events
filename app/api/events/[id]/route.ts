@@ -93,3 +93,32 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
         return NextResponse.json({ message: "Database connection failed", error: err instanceof Error ? err.message : "Unknown Error" }, { status: 500 });
     }
 }
+
+export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+    try{
+        await connectToDatabase();
+        const {id} = await params;
+
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return NextResponse.json(
+                { message: "Invalid Event ID" },
+                { status: 400 }
+            );
+        }
+
+        const event = await Event.findById(id);
+        if (!event) {
+            return NextResponse.json(
+                { message: "Event not found" },
+                { status: 404 }
+            );
+        }
+
+        await Event.findByIdAndDelete(id);
+        return NextResponse.json({ message: "Event deleted successfully" }, { status: 200 });
+    }
+    catch(err){
+        console.error(err);
+        return NextResponse.json({ message: "Database connection failed", error: err instanceof Error ? err.message : "Unknown Error" }, { status: 500 });
+    }
+}
