@@ -4,67 +4,58 @@ import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { v2 as cloudinary } from "cloudinary";
 
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
-    try{
+type EventRouteContext = {
+    params: Promise<{ id: string }>;
+};
+
+type EventDocument = NonNullable<Awaited<ReturnType<typeof Event.findById>>>;
+
+async function withEvent(
+    params: EventRouteContext["params"],
+    handler: (event: EventDocument, id: string) => Promise<NextResponse>
+): Promise<NextResponse> {
+    try {
         await connectToDatabase();
-        const {id} = await params;
+        const { id } = await params;
 
         if (!mongoose.Types.ObjectId.isValid(id)) {
-            return NextResponse.json(
-                { message: "Invalid Event ID" },
-                { status: 400 }
-            );
+            return NextResponse.json({ message: "Invalid Event ID" }, { status: 400 });
         }
 
         const event = await Event.findById(id);
         if (!event) {
-            return NextResponse.json(
-                { message: "Event not found" },
-                { status: 404 }
-            );
+            return NextResponse.json({ message: "Event not found" }, { status: 404 });
         }
 
-        return NextResponse.json({ message: "Event fetched successfully", event }, { status: 200 });
-
-    }
-    catch(err){
+        return await handler(event, id);
+    } catch (err) {
         console.error(err);
-        return NextResponse.json({ message: "Database connection failed", error: err instanceof Error ? err.message : "Unknown Error" }, { status: 500 });
+        return NextResponse.json({
+            message: "Database connection failed",
+            error: err instanceof Error ? err.message : "Unknown Error",
+        }, { status: 500 });
     }
 }
 
-export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
-    try{
-        await connectToDatabase();
-        const {id} = await params;
+export async function GET(_req: NextRequest, { params }: EventRouteContext) {
+    return withEvent(params, async (event) => {
+        return NextResponse.json({ message: "Event fetched successfully", event }, { status: 200 });
+    });
+}
 
-        if (!mongoose.Types.ObjectId.isValid(id)) {
-            return NextResponse.json(
-                { message: "Invalid Event ID" },
-                { status: 400 }
-            );
-        }
-
-        const event = await Event.findById(id);
-        if (!event) {
-            return NextResponse.json(
-                { message: "Event not found" },
-                { status: 404 }
-            );
-        }
-
+export async function PUT(req: NextRequest, { params }: EventRouteContext) {
+    return withEvent(params, async (_event, id) => {
         const formData = await req.formData();
         let updatedEvent;
 
         try {
             updatedEvent = Object.fromEntries(formData.entries());
-        }
-        catch (err) {
+        } catch {
             return NextResponse.json({ message: "Invalid Form Data" }, { status: 400 });
         }
 
         const file = formData.get("image") as File;
-        if(!file) return NextResponse.json({ message: "Image file is required" }, { status: 400 });
+        if (!file) return NextResponse.json({ message: "Image file is required" }, { status: 400 });
 
         const arrayBuffer = await file.arrayBuffer();
         const buffer = Buffer.from(arrayBuffer);
@@ -86,39 +77,12 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 
         const updated = await Event.findByIdAndUpdate(id, updatedEvent, { new: true });
         return NextResponse.json({ message: "Event updated successfully", event: updated }, { status: 200 });
-
-    }
-    catch(err){
-        console.error(err);
-        return NextResponse.json({ message: "Database connection failed", error: err instanceof Error ? err.message : "Unknown Error" }, { status: 500 });
-    }
+    });
 }
 
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
-    try{
-        await connectToDatabase();
-        const {id} = await params;
-
-        if (!mongoose.Types.ObjectId.isValid(id)) {
-            return NextResponse.json(
-                { message: "Invalid Event ID" },
-                { status: 400 }
-            );
-        }
-
-        const event = await Event.findById(id);
-        if (!event) {
-            return NextResponse.json(
-                { message: "Event not found" },
-                { status: 404 }
-            );
-        }
-
+export async function DELETE(_req: NextRequest, { params }: EventRouteContext) {
+    return withEvent(params, async (_event, id) => {
         await Event.findByIdAndDelete(id);
         return NextResponse.json({ message: "Event deleted successfully" }, { status: 200 });
-    }
-    catch(err){
-        console.error(err);
-        return NextResponse.json({ message: "Database connection failed", error: err instanceof Error ? err.message : "Unknown Error" }, { status: 500 });
-    }
+    });
 }
