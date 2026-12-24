@@ -4,6 +4,14 @@ import { withPostHogConfig } from "@posthog/nextjs-config";
 const posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST?.trim().replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com"
+      }
+    ]
+  },
   /* config options here */
   experimental: {
     agentFeedback: true,
