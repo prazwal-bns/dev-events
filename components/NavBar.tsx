@@ -2,7 +2,6 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import posthog from 'posthog-js'
 
 const NavBar = () => {
   return (
@@ -16,17 +15,16 @@ const NavBar = () => {
           <ul>
             <Link href="/">Home</Link>
             <Link href="/">Events</Link>
-            <Link href="/" onClick={() => posthog.capture("create_event_clicked")}>Create Event</Link>
+            <Link href="/" >Create Event</Link>
           </ul>
       </nav>
-      
-          <button
+      {/* <button
             onClick={() => {
               throw new Error("Test error for PostHog instrumentation");
             }}
           >
             Test error
-          </button>
+          </button> */}
     </header>
   );
 }

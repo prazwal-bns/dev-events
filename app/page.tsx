@@ -1,8 +1,22 @@
 import EventCard from "@/components/EventCard";
 import ExploreBtn from "@/components/ExploreBtn";
-import { events } from "@/lib/constants";
+import { IEvent } from "@/database";
+import { cacheLife, cacheTag } from "next/cache";
 
-const page = () => {
+export const instant = false;
+
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+const Page = async() => {
+  'use cache';
+  cacheLife('hours');
+  cacheTag('events');
+
+
+  const response = await fetch(`${BASE_URL}/api/events`);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch events: ${response.statusText}`);
+  }
+  const { events } = await response.json();
   return (
     <section>
       <h1 className="text-center">The Hub for every event you can&apos;t Miss</h1>
@@ -14,7 +28,7 @@ const page = () => {
       <div className="mt-20 space-y-7">
         <h3>Featured Events</h3>
         <ul className="events">
-          {events.map((event) => (
+          {events && events.length > 0 && events.map((event: IEvent) => (
             <li key={event.title}>
               <EventCard {...event} />
             </li>
@@ -25,4 +39,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

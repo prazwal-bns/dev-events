@@ -248,7 +248,7 @@
   }
 
   .pill {
-    @apply bg-dark-100 text-light-100 text-xs rounded-[6px] px-5 py-2;
+    @apply bg-dark-100 text-light-100 border border-dark-200 text-xs rounded-full px-3 py-1.5;
   }
 
   #book-event {
