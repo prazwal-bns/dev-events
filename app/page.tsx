@@ -1,22 +1,17 @@
 import EventCard from "@/components/EventCard";
 import ExploreBtn from "@/components/ExploreBtn";
 import { IEvent } from "@/database";
+import { getEvents } from "@/lib/events";
 import { cacheLife, cacheTag } from "next/cache";
 
 export const instant = false;
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 const Page = async() => {
   'use cache';
   cacheLife('hours');
   cacheTag('events');
 
-
-  const response = await fetch(`${BASE_URL}/api/events`);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch events: ${response.statusText}`);
-  }
-  const { events } = await response.json();
+  const events = await getEvents();
   return (
     <section>
       <h1 className="text-center">The Hub for every event you can&apos;t Miss</h1>
