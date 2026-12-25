@@ -13,8 +13,10 @@ const Page = async() => {
 
 
   const response = await fetch(`${BASE_URL}/api/events`);
-
-  const {events} = await response.json();
+  if (!response.ok) {
+    throw new Error(`Failed to fetch events: ${response.statusText}`);
+  }
+  const { events } = await response.json();
   return (
     <section>
       <h1 className="text-center">The Hub for every event you can&apos;t Miss</h1>
