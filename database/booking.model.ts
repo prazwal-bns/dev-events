@@ -3,6 +3,7 @@ import { Event } from "./event.model";
 
 export interface IBooking {
   eventId: Types.ObjectId;
+  slug: string;
   email: string;
   createdAt: Date;
   updatedAt: Date;
@@ -15,6 +16,7 @@ const BookingSchema = new Schema<IBooking>(
   {
     // Indexed so lookups of bookings by event stay fast
     eventId: { type: Schema.Types.ObjectId, ref: "Event", required: true, index: true },
+    slug: { type: String, required: true, trim: true },
     email: {
       type: String,
       required: true,
