@@ -2,6 +2,7 @@ import EventCard from "@/components/EventCard";
 import ExploreBtn from "@/components/ExploreBtn";
 import { IEvent } from "@/database";
 import { cacheLife, cacheTag } from "next/cache";
+import {events} from "@/lib/constants";
 
 export const instant = false;
 
@@ -12,11 +13,11 @@ const Page = async() => {
   cacheTag('events');
 
 
-  const response = await fetch(`${BASE_URL}/api/events`);
-  if (!response.ok) {
-    throw new Error(`Failed to fetch events: ${response.statusText}`);
-  }
-  const { events } = await response.json();
+  // const response = await fetch(`${BASE_URL}/api/events`);
+  // if (!response.ok) {
+  //   throw new Error(`Failed to fetch events: ${response.statusText}`);
+  // }
+  // const { events } = await response.json();
   return (
     <section>
       <h1 className="text-center">The Hub for every event you can&apos;t Miss</h1>
