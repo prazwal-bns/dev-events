@@ -2,6 +2,8 @@ import { Event } from "@/database";
 import { connectToDatabase } from "@/lib/mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
+import { revalidateTag } from 'next/cache';
+
 
 export async function POST(req: NextRequest) {
     try {
@@ -43,6 +45,7 @@ export async function POST(req: NextRequest) {
             tags: tags,
             agenda: agenda,
         });
+        revalidateTag('events', 'max');
         return NextResponse.json({ message: "Event Created", event: createdEvent},{status: 201 })
     }
     catch (err) {
