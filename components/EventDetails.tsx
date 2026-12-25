@@ -83,7 +83,7 @@ const EventDetails = async ({ params }: { params: Promise<string> }) => {
     }
   } catch (error) {
     console.error("Error fetching event:", error);
-    return notFound();
+    throw error;
   }
 
   const {
