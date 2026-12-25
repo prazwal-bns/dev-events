@@ -2,7 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import BookEvent from "@/components/BookEvent";
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { IEvent } from "@/database";
 import { getSimilarEventsBySlug } from "@/lib/actions/events.actions";
 import EventCard from "./EventCard";
@@ -60,6 +60,8 @@ const EventTags = ({ tags }: { tags: string[] }) => (
 const EventDetails = async ({ params }: { params: Promise<string> }) => {
   "use cache";
   cacheLife("hours");
+  cacheTag('events');
+
   const slug = await params;
 
   let event;
@@ -83,7 +85,7 @@ const EventDetails = async ({ params }: { params: Promise<string> }) => {
     }
   } catch (error) {
     console.error("Error fetching event:", error);
-    throw error;
+    return notFound();
   }
 
   const {
