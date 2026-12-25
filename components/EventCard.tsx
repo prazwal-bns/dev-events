@@ -1,7 +1,5 @@
-"use client";
 import Image from "next/image";
 import Link from "next/link";
-import posthog from "posthog-js";
 
 interface Props {
   title: string;
@@ -17,7 +15,6 @@ const EventCard = ({ title, image, slug, location, date, time }: Props) => {
     <Link
       href={`/events/${slug}`}
       id="event-card"
-      onClick={() => posthog.capture("event_card_clicked", { event_slug: slug })}
     >
       <Image src={image} alt={title} width={410} height={300} />
       <div className="flex flex-row gap-2">
